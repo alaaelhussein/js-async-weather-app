@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exercice météo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Conteneur principal -->
+  <main class="container">
+    <h1>Application météo</h1>
+    <p class="intro">
+      Recherche une ville pour afficher sa météo actuelle avec Open-Meteo.
+    </p>
+
+    <!-- Formulaire de recherche -->
+    <form id="weather-form">
+      <input
+        type="text"
+        id="city-input"
+        placeholder="Ex : Paris, Mulhouse, Tokyo"
+        required
+      />
+      <button type="submit">Rechercher</button>
+    </form>
+
+    <!-- Zone de message -->
+    <p id="message"></p>
+
+    <!-- Carte résultat -->
+    <section id="weather-card" class="hidden">
+      <h2 id="city-name"></h2>
+      <p><strong>Pays :</strong> <span id="country"></span></p>
+      <p><strong>Température :</strong> <span id="temperature"></span></p>
+      <p><strong>Vent :</strong> <span id="wind"></span></p>
+      <p><strong>Heure locale :</strong> <span id="time"></span></p>
+    </section>
+
+    <!-- Historique simple -->
+    <section class="history">
+      <h2>Dernière recherche</h2>
+      <p id="last-search">Aucune recherche enregistrée.</p>
+      <button id="reload-last">Recharger la dernière ville</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

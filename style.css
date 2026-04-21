@@ -1,0 +1,197 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --bg-top: #f7f2e9;
+  --bg-bottom: #dce8f6;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-strong: #ffffff;
+  --text: #172235;
+  --muted: #5a677d;
+  --line: #d5dfeb;
+  --primary: #0f6f8f;
+  --primary-dark: #0b5670;
+  --shadow: 0 18px 45px rgba(17, 35, 65, 0.14);
+  --radius-xl: 22px;
+  --radius-lg: 14px;
+  --radius-md: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  padding: 28px;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 8% 8%, rgba(255, 255, 255, 0.65) 0, transparent 35%),
+    radial-gradient(circle at 90% 20%, rgba(240, 247, 255, 0.7) 0, transparent 34%),
+    linear-gradient(155deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+.container {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 34px;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+  animation: card-in 520ms ease-out both;
+}
+
+h1,
+h2 {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 12px;
+  font-size: clamp(1.7rem, 2.7vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+input,
+button {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+}
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  color: var(--text);
+  background: var(--surface-strong);
+  border-color: var(--line);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input::placeholder {
+  color: #8592a6;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7ab3c7;
+  box-shadow: 0 0 0 4px rgba(15, 111, 143, 0.16);
+}
+
+button {
+  min-height: 48px;
+  padding: 0 18px;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.2s ease;
+  box-shadow: 0 8px 18px rgba(15, 111, 143, 0.28);
+}
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#message {
+  min-height: 24px;
+  margin: 0 0 12px;
+  font-weight: 700;
+}
+
+#weather-card {
+  margin-top: 12px;
+  padding: 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid #d2e6f5;
+  background: linear-gradient(165deg, #f8fcff 0%, #edf6ff 100%);
+}
+
+#weather-card p {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.hidden {
+  display: none;
+}
+
+.history {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+#last-search {
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+#reload-last {
+  background: #fff;
+  color: var(--primary-dark);
+  border: 1px solid #b8d0df;
+  box-shadow: none;
+}
+
+#reload-last:hover {
+  background: #f2f8fc;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+  }
+
+  .container {
+    padding: 22px;
+    border-radius: 16px;
+  }
+
+  form {
+    grid-template-columns: 1fr;
+  }
+
+  button {
+    width: 100%;
+  }
+}
